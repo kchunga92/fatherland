@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파더랜드 — 아동 출연 법적 대응 방법론</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --border: #1e2d45;
+    --accent: #2e6fff;
+    --accent-dim: rgba(46,111,255,0.12);
+    --warn: #e84c4c;
+    --warn-dim: rgba(232,76,76,0.10);
+    --ok: #27c27a;
+    --ok-dim: rgba(39,194,122,0.10);
+    --text-primary: #f0f4ff;
+    --text-secondary: #8896b3;
+    --text-muted: #4a5568;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 48px 24px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .header-sub {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 300;
+  }
+
+  .section {
+    margin-bottom: 32px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .law-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .law-card {
+    background: var(--warn-dim);
+    border: 1px solid var(--warn);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+
+  .law-card .law-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--warn);
+    margin-bottom: 6px;
+  }
+
+  .law-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .strategy-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 32px;
+  }
+
+  .strategy-table th {
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .strategy-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: top;
+  }
+
+  .strategy-table tr:last-child td { border-bottom: none; }
+
+  .strategy-table td:first-child {
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+    width: 120px;
+  }
+
+  .strategy-table td:nth-child(2) {
+    color: var(--text-primary);
+  }
+
+  .strategy-table td:nth-child(3) {
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  .strategy-table tr { background: var(--surface); }
+  .strategy-table tr:nth-child(even) { background: #0e1520; }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .action-card {
+    background: var(--ok-dim);
+    border: 1px solid var(--ok);
+    border-radius: 6px;
+    padding: 16px;
+  }
+
+  .action-card .step {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--ok);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .action-card .action-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .action-card p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .footnote {
+    background: var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .footnote strong { color: var(--text-primary); }
+
+  @media (max-width: 600px) {
+    .law-grid { grid-template-columns: 1fr; }
+    .action-grid { grid-template-columns: 1fr; }
+    .strategy-table td:nth-child(3) { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="badge">Internal Document · 파더랜드 제작팀</div>
+    <h1>아동 출연 <span>법적 리스크</span> 대응 방법론</h1>
+    <p class="header-sub">대중문화예술산업발전법 · 아동복지법 · 방송심의규정 대응 전략 / 2026.06</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">적용 법규 — 리스크 영역</div>
+    <div class="law-grid">
+      <div class="law-card">
+        <div class="law-title">대중문화예술산업발전법 제22조</div>
+        <p>15세 미만 아동의 용역 제공 시간: 주 35시간 초과 금지 / 오후 10시~오전 6시 촬영 금지.</p>
+      </div>
+      <div class="law-card">
+        <div class="law-title">아동복지법 제17조</div>
+        <p>위험 환경 노출 및 정서적 학대 금지. 무인도 환경 자체가 심의 쟁점 가능성.</p>
+      </div>
+      <div class="law-card">
+        <div class="law-title">방송심의규정 제37·38조</div>
+        <p>아동의 정서·건강 저해 금지. 공포·울음 장면의 자극적 편집도 규제 대상.</p>
+      </div>
+      <div class="law-card">
+        <div class="law-title">근로기준법 시행령 제35조</div>
+        <p>예술공연 참가 목적 시 13세 미만도 취직인허증 발급 가능. 사전 취득 권고.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">3대 법적 대응 전략</div>
+    <table class="strategy-table">
+      <thead>
+        <tr>
+          <th>전략</th>
+          <th>내용</th>
+          <th>효과</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>계약 구조</td>
+          <td>아이는 출연 계약 당사자 제외 → 아빠의 <strong>동반 가족</strong>으로 처리. 아이 관련 서류는 출연 동의서 대신 <strong>초상권 사용 동의서</strong>로 대체.</td>
+          <td>법 적용 요건(용역 제공자) 해당 여부 차단</td>
+        </tr>
+        <tr>
+          <td>촬영 방식</td>
+          <td>제작진의 직접 연출·지시 최소화. <strong>관찰 카메라(고정캠·핀마이크)</strong> 중심 운영. 아이에게 카메라를 의식한 행동 요구 금지.</td>
+          <td>"용역 제공 시간" 해당 시간 최소화</td>
+        </tr>
+        <tr>
+          <td>야간 기준</td>
+          <td>오후 10시 이후 <strong>연출 촬영 금지</strong> 내부 프로토콜 문서화. 수면 장면은 고정 관찰캠만 허용.</td>
+          <td>법정 야간 금지 조항 완전 준수</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-label">촬영 전 완료할 선제 조치</div>
+    <div class="action-grid">
+      <div class="action-card">
+        <div class="step">Step 01</div>
+        <div class="action-title">문체부 유권해석 요청</div>
+        <p>CJ ENM 법인 명의로 공문 발송. "동반 가족 구조가 제22조 적용 대상인지" 질의. 회신 보관.</p>
+      </div>
+      <div class="action-card">
+        <div class="step">Step 02</div>
+        <div class="action-title">방통심의위 사전 자문</div>
+        <p>편성 전 기획안 기반 자문 요청. 불리한 답변도 고의성 없음의 증거로 활용.</p>
+      </div>
+      <div class="action-card">
+        <div class="step">Step 03</div>
+        <div class="action-title">아동심리 전문가 자문단</div>
+        <p>촬영 전 환경·프로그램 구조 검토 및 자문 확인서 발급. 방영 후 아동 심리 사후 점검 보고서 보관.</p>
+      </div>
+      <div class="action-card">
+        <div class="step">Step 04</div>
+        <div class="action-title">소아과 의료진 상시 대기</div>
+        <p>촬영 현장 전일 대기 계약. 일별 아동 건강 체크리스트 작성 및 보관.</p>
+      </div>
+      <div class="action-card">
+        <div class="step">Step 05</div>
+        <div class="action-title">아동 전담 안전 스태프</div>
+        <p>아이의 중단 의사 표시 시 즉시 촬영 중단 권한 부여. 아동 안전 최우선 원칙 현장 문서화.</p>
+      </div>
+      <div class="action-card">
+        <div class="step">Step 06</div>
+        <div class="action-title">법무팀 협의 완료</div>
+        <p>계약서 구조·동의서 형식 설계. 아동 안전 프로토콜 전문 법무 검토 완료.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote">
+    <strong>핵심 원칙:</strong> 법을 피하는 것이 아니라, "우리가 먼저 기준을 만들었다"는 것을 증명하는 것이 목표입니다. 위 조치들은 민원·신고 발생 시 <strong>즉시 제출 가능한 형태</strong>로 촬영 전부터 완비되어야 합니다.
+  </div>
+
+</div>
+</body>
+</html>
